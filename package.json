@@ -1,6 +1,6 @@
 {
   "name": "earshot",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Private ear-training and music-theory practice. Runs in the browser; no dependencies.",
   "type": "module",
