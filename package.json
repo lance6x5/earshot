@@ -1,0 +1,15 @@
+{
+  "name": "earshot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private ear-training and music-theory practice. Runs in the browser; no dependencies.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Silverlight DevTech",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test \"tests/unit/**/*.test.js\"",
+    "test:browser": "node scripts/test-browser.mjs",
+    "typecheck": "node scripts/typecheck.mjs"
+  }
+}

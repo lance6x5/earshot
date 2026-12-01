@@ -1,0 +1,9 @@
+# Earshot · © 2026 Silverlight DevTech. All rights reserved.
+dist/
+.cert/
+.claude/
+# Throwaway browser profiles from test runs
+earshot-test-*/
+.test-profile*/
+*.log
+node_modules/

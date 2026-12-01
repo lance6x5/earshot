@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- Earshot · © 2026 Silverlight DevTech. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F5FB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13121A" media="(prefers-color-scheme: dark)">
+  <!-- Nothing at runtime leaves this device: only this site's own files, no third-party origins. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Private ear training and music theory practice: intervals, chords, scales and melodies, on this device only.">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech. All rights reserved.">
+  <title>Earshot: ear training</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="src/ui/styles.css">
+  <script type="module" src="src/app/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Shown only if src/app/main.js never runs (for example index.html opened
+     straight from the folder, where browsers block module scripts). -->
+<div class="boot-error" id="boot-error" role="alert">
+  <p><strong>Earshot didn't load.</strong></p>
+  <p>Open it through its local server instead of opening index.html from the folder:
+    double-click <code>start.cmd</code> (Windows) or <code>start.command</code> (Mac), or run
+    <code>node scripts/serve.mjs</code> and open <code>http://localhost:5188/</code>.</p>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="16" class="brand-bg"/>
+      <circle cx="22" cy="32" r="5" class="brand-fg-fill"/>
+      <path d="M32 21a15 15 0 0 1 0 22" class="brand-fg"/>
+      <path d="M39 14a25 25 0 0 1 0 36" class="brand-fg"/>
+    </svg>
+    <span class="brand-name">Earshot</span>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="tab" data-view="practice" aria-current="page">Practice</button>
+    <button type="button" class="tab" data-view="learn">Learn</button>
+    <button type="button" class="tab" data-view="progress">Progress</button>
+    <button type="button" class="tab" data-view="settings">Settings</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Practice -->
+  <section id="view-practice" class="view" aria-labelledby="practice-title">
+    <div id="practice-setup">
+      <h1 id="practice-title" tabindex="-1">Practice</h1>
+      <fieldset class="exercise-picker">
+        <legend>Exercise</legend>
+        <label class="exercise-card"><input type="radio" name="exercise" value="intervals"><span class="card-title">Intervals</span><span class="card-sub">Two notes: how far apart?</span></label>
+        <label class="exercise-card"><input type="radio" name="exercise" value="chords"><span class="card-title">Chords</span><span class="card-sub">Triads and 7ths, by quality</span></label>
+        <label class="exercise-card"><input type="radio" name="exercise" value="scales"><span class="card-title">Scales &amp; modes</span><span class="card-sub">Major, minors and the modes</span></label>
+        <label class="exercise-card"><input type="radio" name="exercise" value="melody"><span class="card-title">Melody</span><span class="card-sub">3–4 note tunes within a key</span></label>
+      </fieldset>
+
+      <div class="panel">
+        <h2 class="panel-title">What to include</h2>
+        <div id="options-body"></div>
+        <label class="check"><input type="checkbox" id="adaptive"><span>Adaptive: ask the items you find hard more often</span></label>
+        <p id="options-error" class="error" role="alert" hidden></p>
+      </div>
+
+      <div class="start-row">
+        <button type="button" id="start" class="btn primary big">Start</button>
+        <p class="hint">During a session: <kbd>1</kbd>–<kbd>9</kbd> answer, <kbd>Space</kbd> replay, <kbd>R</kbd> reference note, <kbd>Enter</kbd> next, <kbd>Esc</kbd> end.</p>
+      </div>
+    </div>
+
+    <div id="practice-run" hidden>
+      <div class="run-head">
+        <h1 id="run-title">Intervals</h1>
+        <p id="run-score" class="run-score">0 of 0 right · streak 0</p>
+        <button type="button" id="end" class="btn quiet">End session</button>
+      </div>
+      <h2 id="prompt" class="prompt" tabindex="-1">Listen…</h2>
+      <div class="controls">
+        <button type="button" id="replay" class="btn" aria-keyshortcuts="Space">Replay <kbd aria-hidden="true">Space</kbd></button>
+        <button type="button" id="reference" class="btn" aria-keyshortcuts="R">Reference <kbd aria-hidden="true">R</kbd></button>
+        <span class="meter" aria-hidden="true"><span id="meter-bar"></span></span>
+      </div>
+      <div id="choices" class="choices" role="group" aria-labelledby="prompt"></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="reveal" class="reveal" hidden>
+        <svg id="run-staff" class="staff"></svg>
+        <div class="after">
+          <button type="button" id="hear-mine" class="btn" hidden>Hear your answer</button>
+          <button type="button" id="hear-right" class="btn">Hear it again</button>
+          <button type="button" id="next" class="btn primary" aria-keyshortcuts="Enter">Next <kbd aria-hidden="true">Enter</kbd></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learn -->
+  <section id="view-learn" class="view" aria-labelledby="learn-title" hidden>
+    <h1 id="learn-title" tabindex="-1">Learn</h1>
+    <div class="learn-layout">
+      <nav id="learn-nav" class="learn-nav" aria-label="Topics"></nav>
+      <article class="panel learn-topic" aria-live="polite">
+        <h2 id="topic-title"></h2>
+        <p id="topic-text"></p>
+        <button type="button" id="topic-play" class="btn primary">Play example</button>
+        <svg id="learn-staff" class="staff"></svg>
+      </article>
+    </div>
+    <h2 id="piano-title">Keyboard</h2>
+    <p class="hint" id="piano-hint">Click or tap the keys, or use your computer keyboard:
+      <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd>
+      play C to C; <kbd>Z</kbd> and <kbd>X</kbd> move down or up an octave.</p>
+    <div class="piano-wrap" role="group" aria-labelledby="piano-title" aria-describedby="piano-hint"><div id="piano"></div></div>
+    <p id="piano-last" class="piano-last" aria-live="polite"></p>
+    <svg id="played-staff" class="staff"></svg>
+  </section>
+
+  <!-- Progress -->
+  <section id="view-progress" class="view" aria-labelledby="progress-title" hidden>
+    <h1 id="progress-title" tabindex="-1">Progress</h1>
+    <div class="tiles" id="tiles"></div>
+    <h2>Session history</h2>
+    <div class="panel chart-panel"><svg id="history-chart" class="chart"></svg></div>
+    <details class="table-details">
+      <summary>Show sessions as a table</summary>
+      <div class="table-wrap"><table id="history-table" class="data"></table></div>
+    </details>
+    <h2 id="by-item-title">By item</h2>
+    <fieldset class="segmented" id="progress-exercise">
+      <legend class="visually-hidden">Exercise</legend>
+    </fieldset>
+    <div class="table-wrap"><table id="accuracy-table" class="data"></table></div>
+    <h2>What you mix up</h2>
+    <ul id="top-confusions" class="confusions"></ul>
+    <div class="table-wrap"><table id="matrix" class="matrix"></table></div>
+  </section>
+
+  <!-- Settings -->
+  <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+    <h1 id="settings-title" tabindex="-1">Settings</h1>
+    <div class="panel form">
+      <h2 class="panel-title">Sound</h2>
+      <label class="field"><span>Volume <output id="volume-out" for="volume"></output></span>
+        <input type="range" id="volume" min="0" max="100" step="1"></label>
+      <label class="field"><span>Tuning (A4)</span>
+        <select id="tuning"><option value="440">440 Hz (standard)</option><option value="442">442 Hz</option><option value="432">432 Hz</option></select></label>
+      <label class="field"><span>Voice</span>
+        <select id="voice"><option value="epiano">Electric piano</option><option value="piano">Soft piano</option></select></label>
+      <button type="button" id="test-sound" class="btn">Play a test chord</button>
+    </div>
+    <div class="panel form">
+      <h2 class="panel-title">Your data</h2>
+      <p>Your progress is saved in this browser on this device only. Nothing is sent anywhere.</p>
+      <div class="button-row">
+        <button type="button" id="export" class="btn">Export progress (JSON)</button>
+        <label class="btn file-btn">Import progress…<input type="file" id="import" accept="application/json,.json" class="visually-hidden"></label>
+        <button type="button" id="reset" class="btn danger">Reset progress</button>
+      </div>
+      <p id="data-status" role="status"></p>
+    </div>
+    <div class="panel">
+      <h2 class="panel-title">About</h2>
+      <p>Earshot <span id="version"></span>, part of the Learn collection by Silverlight DevTech. Works offline once loaded, and can be installed from your browser's menu.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">© 2026 Silverlight DevTech. All rights reserved.</footer>
+</body>
+</html>
