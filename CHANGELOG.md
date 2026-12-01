@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-11-30
+- Published online at https://lance6x5.github.io/earshot/ (GitHub Pages), as well as running from this folder.
+- The source is kept on GitHub and synced automatically after every change.
+
 ## 0.1.0 — 2026-11-30
 - First version: ear training for intervals (ascending, descending and together), chords (triads and 7ths, with optional inversions), scales and modes, and short melodies within a key, each with replay, a reference note and feedback that plays the right answer.
 - A Learn panel with short explanations, an on-screen piano (mouse, touch and computer keyboard) and a staff showing the notes.

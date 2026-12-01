@@ -9,7 +9,7 @@
 //   (e.g. /earshot/ on GitHub Pages).
 
 // Must equal "version" in package.json (tests/unit/version.test.js checks).
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const CACHE = `earshot-${VERSION}`;
 
 // PRECACHE-START (tests/unit/sw.test.js checks this matches the files on disk)
