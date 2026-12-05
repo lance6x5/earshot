@@ -61,7 +61,7 @@ export function handler({ base = "/" } = {}) {
     const file = path.resolve(ROOT, "." + (pathname.endsWith("/") ? pathname + "index.html" : pathname));
     const inside = path.relative(ROOT, file);
     const parts = inside.split(path.sep);
-    // Stay inside the project and never serve dotfiles (.git, .claude, ...).
+    // Stay inside the project and never serve dotfiles (.git, ...).
     // .nojekyll is the one exception: it's part of the published site.
     if (inside.startsWith("..") || path.isAbsolute(inside) || parts.some((p) => p.startsWith(".") && p !== ".nojekyll")) {
       return send(res, 404, "Not found");
